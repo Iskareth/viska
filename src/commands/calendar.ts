@@ -1,4 +1,4 @@
-// `viska nyckel`: puts Isak's Composio API key in the macOS keychain, typed into the `security` program itself,
+// `viska nyckel`: puts the user's Composio API key in the macOS keychain, typed into the `security` program itself,
 // so it never passes through Viska, a command line or a chat.
 // `viska kalender`: links each Google Calendar connected in Composio to an area (Kunder, Privat, or a new
 // Jobb area), suggested from the calendar's address.

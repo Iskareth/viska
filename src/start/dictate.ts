@@ -1,6 +1,6 @@
 // Talking instead of typing, on Viska's text lines (src/start/input.ts): the microphone through ffmpeg, the same
 // one the meetings use, and KB-Whisper through whisper-server on 127.0.0.1, so the audio never leaves the Mac.
-// The server starts at the first tab and loads its model while Isak talks; it stays up for the next line and is
+// The server starts at the first tab and loads its model while the user talks; it stays up for the next line and is
 // stopped before a meeting starts its own. KB-Whisper large when it is installed (it gets names right more
 // often), else small; VISKA_DICTATION_MODEL picks one.
 
@@ -21,7 +21,7 @@ export interface Listener {
   level(): number;
   /** Why it stopped by itself, if it did (the microphone failed). */
   problem(): string | null;
-  /** Stops listening and returns what was said ("" if nothing). Throws with a reason Isak can act on. */
+  /** Stops listening and returns what was said ("" if nothing). Throws with a reason the user can act on. */
   stop(): Promise<string>;
   cancel(): Promise<void>;
 }

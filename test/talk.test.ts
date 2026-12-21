@@ -282,7 +282,7 @@ test("the chat: Claude answers, notes what to remember, and an empty ↵ ends it
   delete process.env.FAKE_CLAUDE_ARGS_OUT;
   assert.ok(turns);
   assert.equal(turns.length, 4);
-  assert.deepEqual(turns[0], { who: "Isak", text: "Vad lovade vi sist?" });
+  assert.deepEqual(turns[0], { who: "Du", text: "Vad lovade vi sist?" });
   assert.match(turns[1]?.text ?? "", /Exempel El/);
   assert.equal(turns[2]?.text, "Påminn mig att fråga om prislistan");
   assert.equal(turns[3]?.text, "Noterat (fråga): prislistan");
@@ -311,14 +311,14 @@ test("the chat: esc quits, and a Claude that fails still lets ↵ record", async
   const failing = scripted(["Hej?\r", "\r"]);
   const turns = await prepChat({ session, io: failing.io });
   delete process.env.FAKE_CLAUDE_ERROR;
-  assert.deepEqual(turns, [{ who: "Isak", text: "Hej?" }]);
+  assert.deepEqual(turns, [{ who: "Du", text: "Hej?" }]);
   assert.match(failing.out(), /✗ Claude: Not logged in/);
   assert.match(failing.out(), /↵ spelar in ändå/);
 });
 
 test("what the cards get: the brief and the chat, whichever there is", () => {
   const turns = [
-    { who: "Isak" as const, text: "Påminn mig om grossisten" },
+    { who: "Du" as const, text: "Påminn mig om grossisten" },
     { who: "Claude" as const, text: "Noterat: Grossisten." },
   ];
   assert.equal(forCards(null, []), null);

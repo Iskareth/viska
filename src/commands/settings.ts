@@ -5,6 +5,7 @@
 //   viska inställningar öppna         opens the file in the text editor
 //   viska inställningar kort på|av    live cards on or off
 //   viska inställningar ord "<ord>"   the words Whisper should expect, comma-separated
+//   viska inställningar namn "<namn>" whose meetings these are, as the prompts and emails use it
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -15,16 +16,18 @@ import { type Config, loadConfig, PATHS, saveConfig } from "../config.js";
 import { findAppRepo } from "../proto/prototype.js";
 import { find, listMics } from "../tools.js";
 import { bold, COLORS, dim, paint, tilde, width } from "../ui/term.js";
+import { resetUser, userName } from "../user.js";
 
 const say = (line = "") => console.log(`  ${line}`);
 
-export type Facts = { micName: string | null; composio: boolean; appRepo: string | null };
+export type Facts = { micName: string | null; composio: boolean; appRepo: string | null; name?: string };
 
 /** One line per setting: its name, its value now, and the command that changes it. Pure, for the tests. */
 export function settingsRows(c: Config, f: Facts): [string, string, string][] {
   const calendars = c.areas.map((a) => `${a.name}: ${a.calendar ? "kopplad" : "ingen"}`).join(", ");
   const words = c.vocabulary.length > 40 ? `${c.vocabulary.slice(0, 39)}…` : c.vocabulary;
   return [
+    ["Namn", f.name ?? c.name ?? "från Mac-kontot", 'viska inställningar namn "…"'],
     ["Mikrofon", f.micName ? `[${c.mic}] ${f.micName}` : `nummer ${c.mic}`, "viska mikrofoner"],
     ["Mapp", tilde(c.root), "viska inställningar öppna"],
     ["Inkorg (agendor)", tilde(join(c.root, "inkorg")), "viska inställningar öppna"],
@@ -44,7 +47,8 @@ function facts(c: Config): Facts {
   try {
     micName = ffmpeg ? (listMics(ffmpeg).find((m) => m.index === c.mic)?.name ?? null) : null;
   } catch {}
-  return { micName, composio: !!composioKey(), appRepo: findAppRepo(c.appRepo, homedir()) };
+  const { name, from } = userName();
+  return { micName, composio: !!composioKey(), appRepo: findAppRepo(c.appRepo, homedir()), name: from === "inställning" ? name : `${name} (från ${from})` };
 }
 
 function show(c: Config) {
@@ -92,6 +96,18 @@ export function settingsCommand(args: string[]): number {
     }
     saveConfig({ ...c, vocabulary: words });
     say(`${paint("✓", COLORS.ok)} Whisper väntar sig nu: ${words}`);
+    return 0;
+  }
+  if (what === "namn") {
+    const name = rest.join(" ").trim();
+    if (!name) {
+      say(`Namn: ${userName().name}`);
+      say(dim('Byt med: viska inställningar namn "Förnamn Efternamn"'));
+      return 0;
+    }
+    saveConfig({ ...c, name });
+    resetUser();
+    say(`${paint("✓", COLORS.ok)} Viska skriver nu för ${name}.`);
     return 0;
   }
   say(paint(`✗ Okänd inställning: ${what}. viska inställningar visar vad som finns.`, COLORS.warn));

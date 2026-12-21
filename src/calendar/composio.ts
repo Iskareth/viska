@@ -1,5 +1,5 @@
-// Isak's calendars, read through Composio's REST API by plain code: it lists today's events and nothing else.
-// No AI is involved and nothing is ever written or sent. The API key is Isak's own (dashboard.composio.dev) and
+// The user's calendars, read through Composio's REST API by plain code: it lists today's events and nothing else.
+// No AI is involved and nothing is ever written or sent. The API key is the user's own (dashboard.composio.dev) and
 // lives in the macOS keychain (`viska nyckel`), or in VISKA_COMPOSIO_KEY for tests.
 //   GET  /api/v3.1/connected_accounts?toolkit_slugs=googlecalendar&statuses=ACTIVE
 //   POST /api/v3.1/tools/execute/GOOGLECALENDAR_EVENTS_LIST
@@ -66,7 +66,7 @@ export function findDeep<T>(v: unknown, key: string, ok: (x: unknown) => x is T,
 
 export type CalendarAccount = { id: string; status: string };
 
-/** The Google Calendar accounts connected in Isak's Composio. */
+/** The Google Calendar accounts connected in the user's Composio. */
 export async function listCalendarAccounts(key: string): Promise<CalendarAccount[]> {
   const data = await call(key, "GET", "/connected_accounts?toolkit_slugs=googlecalendar&statuses=ACTIVE");
   const items = findDeep(data, "items", Array.isArray) ?? [];
@@ -84,7 +84,7 @@ export type CalEvent = {
   start: Date;
   end: Date;
   allDay: boolean;
-  /** Everyone else invited: not Isak himself, not rooms or other resources. */
+  /** Everyone else invited: not the user himself, not rooms or other resources. */
   attendees: { email: string; name: string | null }[];
   /** The calendar's own address (the account's email). */
   calendar: string | null;

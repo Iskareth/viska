@@ -1,4 +1,4 @@
-// After a meeting: the plan (unattended, no tools), the checklist, then Claude Code with Isak. Runs by itself
+// After a meeting: the plan (unattended, no tools), the checklist, then Claude Code with the user. Runs by itself
 // when a recording ends, and as `viska efter [mapp]` for any saved meeting, imported ones too.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";

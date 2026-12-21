@@ -1,4 +1,4 @@
-Build a prototype page in the product's web app, right now, while Isak Carlsson is on a call with a client. He will
+Build a prototype page in the product's web app, right now, while {{användare}} is on a call with a client. He will
 show it over screen share in a few minutes, so it must look like the real product, work at first try, and
 show the idea clearly. A rough page that shows the idea beats a polished one that comes too late.
 
@@ -27,6 +27,6 @@ What we know about the client (for the idea only; nothing from it goes into the 
 
 {{kund}}
 
-The last minutes of the call ("Du" is Isak, "Kund" is the client):
+The last minutes of the call ("Du" is {{förnamn}}, "Kund" is the client):
 
 {{samtal}}

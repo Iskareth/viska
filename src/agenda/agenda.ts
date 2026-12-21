@@ -1,6 +1,6 @@
-// The meeting's agenda: what Isak wants to tell, show, ask and get decided, prepared anywhere and followed in
+// The meeting's agenda: what the user wants to tell, show, ask and get decided, prepared anywhere and followed in
 // the call. Any Claude (this chat, the desktop app) writes it as a markdown file into ~/Viska/inkorg/; Viska
-// picks up the one for today's meeting with that contact, adds what Isak notes in the prep chat, and during the
+// picks up the one for today's meeting with that contact, adds what the user notes in the prep chat, and during the
 // call the cards tick items off and nudge when the talk touches an open one. Afterwards it lies in the meeting's
 // folder with what was covered, and the follow-up says what wasn't.
 //
@@ -75,7 +75,7 @@ const FIELD = /^(kontakt|kund|område|datum|längd|tid|mål|syfte)\s*:\s*(.+)$/i
 const MUST = /^(\[!\]|!|⚠️?|\*\*måste\*\*:?|måste:)\s*/i;
 const MUST_END = /\s*\((måste|viktigt|must)\)\s*$/i;
 
-/** An agenda from markdown. Lenient: whatever Claude or Isak wrote, as long as items are list lines under a
+/** An agenda from markdown. Lenient: whatever Claude or the user wrote, as long as items are list lines under a
  * heading that names a kind. */
 export function parseAgenda(md: string, file: string | null = null): Agenda {
   const a: Agenda = { file, title: "Agenda", area: null, contact: null, date: null, minutes: null, goal: null, notes: "", items: [] };

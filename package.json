@@ -2,6 +2,8 @@
   "name": "viska",
   "version": "0.10.0",
   "description": "Mötesassistent i terminalen: lyssnar, viskar och följer upp.",
+  "license": "MIT",
+  "author": "Isak Carlsson",
   "private": true,
   "type": "module",
   "bin": {
@@ -17,7 +19,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "wordmark": "python3 scripts/make-wordmark.py",
     "preview": "tsx scripts/preview-frames.ts && python3 scripts/render-preview.py",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "VISKA_NAME=\"Isak Carlsson\" node --import tsx --test test/*.test.ts",
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-// One Claude Code process for the whole meeting, on Isak's own subscription: `claude -p` reading and writing
+// One Claude Code process for the whole meeting, on the user's own subscription: `claude -p` reading and writing
 // stream-json, so it stays warm and remembers the conversation and the cards it already gave. No tools, no MCP
 // servers, no CLAUDE.md, nothing saved as a session; the system prompt is Viska's own (context/kort.md filled in).
 // Not --bare: that mode skips the keychain, so it would need an API key instead of the subscription.
@@ -8,7 +8,8 @@
 export const NO_TOOLS = ["--tools", "", "--strict-mcp-config", "--disallowedTools", "mcp__*"];
 
 import { type ChildProcess, spawn } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { personalise } from "../user.js";
 
 export interface Asker {
   ask(text: string): Promise<string>;
@@ -37,6 +38,8 @@ export class ClaudeSession implements Asker {
   ) {}
 
   start() {
+    // Viska writes the system prompt with {{användare}} and {{förnamn}} in it; the name goes in here.
+    writeFileSync(this.opts.promptFile, personalise(readFileSync(this.opts.promptFile, "utf8")));
     const args = [
       "-p",
       "--input-format",
@@ -98,7 +101,7 @@ export class ClaudeSession implements Asker {
         new Promise<string>((resolve, reject) => {
           if (this.dead || !this.child?.stdin) return reject(this.dead ?? new Error("claude är inte startad"));
           this.waiting = { resolve, reject };
-          const msg = { type: "user", message: { role: "user", content: [{ type: "text", text }] } };
+          const msg = { type: "user", message: { role: "user", content: [{ type: "text", text: personalise(text) }] } };
           this.child.stdin.write(`${JSON.stringify(msg)}\n`);
         }),
     );

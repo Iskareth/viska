@@ -4,7 +4,7 @@
 //   efter/plan.json      the proposed actions, for the checklist
 //   efter/mejl.html      the follow-up email to review, before any draft exists
 //   efter/insikter.md    what is new about the client
-// Nothing is sent or changed anywhere: that happens in the handover, with Isak (handover.ts).
+// Nothing is sent or changed anywhere: that happens in the handover, with the user (handover.ts).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -78,7 +78,7 @@ export type MeetingFiles = {
   cards?: Card[];
   focus: string | null;
   meetingKind: string | null;
-  /** Isak's agenda with what the call covered, if he had one. */
+  /** The user's agenda with what the call covered, if he had one. */
   agenda?: Agenda | null;
 };
 
@@ -111,7 +111,7 @@ export async function makePlan(bin: string, m: MeetingFiles, area: Area, model =
     roll: rules.role,
     åtgärder: rules.actionHelp,
     mejl: rules.email
-      ? `email: ${rules.email} The body as HTML paragraphs (<p>, and <ul><li> for a short list), in Swedish. Written the way Isak would write it himself after the call, not generic or AI-sounding. No em dashes. to: the person's name as said in the call (never an invented address). subject: short and plain. Or null when no email fits.`
+      ? `email: ${rules.email} The body as HTML paragraphs (<p>, and <ul><li> for a short list), in Swedish. Written the way {{förnamn}} would write it after the call, not generic or AI-sounding. No em dashes. to: the person's name as said in the call (never an invented address). subject: short and plain. Or null when no email fits.`
       : "email: always null in this area.",
     kund: m.clientText,
     titel: `${m.title}${m.meetingKind ? ` (${m.meetingKind === "intern" ? "internt" : "externt"} möte)` : ""}`,

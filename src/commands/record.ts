@@ -1,4 +1,4 @@
-// `viska`: the splash, the start screen (today's meetings, and what Isak says the meeting is: src/start), prep
+// `viska`: the splash, the start screen (today's meetings, and what the user says the meeting is: src/start), prep
 // (the brief, then the prep chat that ends in ↵ to record), a reminder to tell the others, then the meeting is
 // recorded until q, with cards from Claude along the way. Every text line takes speech too (tab).
 // Afterwards the clean pass with KB-Whisper large, when it's installed, and the follow-up. Everything happens
@@ -217,7 +217,7 @@ export async function record(opts: RecordOptions = { cards: true, followUp: true
   const endsAt = planned && planned > 120 ? planned : agenda?.minutes ? agenda.minutes * 60 : null;
 
   // The cards: one Claude Code process for the meeting, told about this area and this contact only: the area's
-  // background, the contact file, Isak's focus, today's brief if no meeting has come since, and every earlier
+  // background, the contact file, the user's focus, today's brief if no meeting has come since, and every earlier
   // meeting with them.
   let cards: Cards | null = null;
   let claude: ClaudeSession | null = null;
@@ -259,7 +259,7 @@ export async function record(opts: RecordOptions = { cards: true, followUp: true
   let why = false;
   let agendaList = false;
 
-  // A prototype (p): Isak types a few words, or none, and it is built in the app repo while the call goes on.
+  // A prototype (p): the user types a few words, or none, and it is built in the app repo while the call goes on.
   let proto: Prototype | null = null;
   let input: string | null = null;
   const prototypes = KINDS[area.kind].prototypes;
@@ -406,7 +406,7 @@ export async function record(opts: RecordOptions = { cards: true, followUp: true
 
   const large = modelPath("large");
   const cli = find("whisper-cli");
-  // Then the follow-up: a plan from Claude, the checklist, and Claude Code with Isak (commands/after.ts).
+  // Then the follow-up: a plan from Claude, the checklist, and Claude Code with the user (commands/after.ts).
   const followUp = async () => {
     if (opts.followUp === false || !claudeBin || meeting.lines.length < 3) return 0;
     say();

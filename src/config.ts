@@ -31,6 +31,8 @@ export const MODELS = {
 export type ModelName = keyof typeof MODELS;
 
 export type Config = {
+  /** Whose meetings these are, as the prompts and emails use it: "Förnamn Efternamn" (user.ts). */
+  name?: string;
   /** The microphone, as ffmpeg numbers it (viska mikrofoner lists them). */
   mic: string;
   /** Where the areas' folders are: ~/Viska/<område>/ (areas.ts). */

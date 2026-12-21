@@ -1,11 +1,11 @@
-// Viska's areas: the parts of Isak's life it keeps apart.
+// Viska's areas: the parts of the user's life it keeps apart.
 //   Kunder        his own business: meetings with clients and leads
 //   Privat        his own: the job search now (interviews, recruiters, companies he applied to)
 //   Jobb          one area per employer, later: colleagues (internal) and customers (external)
 // Each area has its own folder: ~/Viska/<område>/möten, kontakter/ (one file per client, company or colleague,
-// and its briefs) and om.md (what the cards should know: what the business offers, Isak himself, the employer).
+// and its briefs) and om.md (what the cards should know: what the business offers, the user himself, the employer).
 // Cards, briefs and history only ever see one area, and within it one contact. The one thing that crosses is
-// Isak's own profile (Privat's om.md) into a Jobb area. Client work and an employer never mix.
+// The user's own profile (Privat's om.md) into a Jobb area. Client work and an employer never mix.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -42,7 +42,7 @@ export const areaPaths = (root: string, a: AreaConfig): Area => {
 
 /** What Viska does differently in each kind of area. The English texts go into Claude's prompts. */
 export type KindRules = {
-  /** Who Isak is here and what the call usually is. */
+  /** Who the user is here and what the call usually is. */
   role: string;
   /** How the cards help in this kind of call. */
   cards: string;
@@ -67,9 +67,9 @@ export type KindRules = {
 
 export const KINDS: Record<AreaKind, KindRules> = {
   kunder: {
-    role: "This call is about Isak's own business, with a client or a lead. What the business does and offers is under \"The area\".",
+    role: "This call is about {{förnamn}}'s own business, with a client or a lead. What the business does and offers is under \"The area\".",
     cards:
-      'For "svar": can you build X, how does Y work, what does it cost. Answer from what the business can build. Never state prices for its work: the answer is that Isak comes back with a proposal.',
+      'For "svar": can you build X, how does Y work, what does it cost. Answer from what the business can build. Never state prices for its work: the answer is that {{förnamn}} comes back with a proposal.',
     contactWord: "kund",
     actions: ["mejl", "linear", "underlag", "kundinsikter", "annat"],
     actionHelp: [
@@ -77,10 +77,10 @@ export const KINDS: Record<AreaKind, KindRules> = {
       '- "linear": things to build or fix that came up, as Linear issues; list them in items, one short title each.',
       '- "underlag": material we promised to send (a guide, a deck, a price model, a demo link). Made with the business\'s own templates.',
       '- "kundinsikter": new facts about the client for the client file.',
-      '- "annat": anything else Isak should do or decide.',
+      '- "annat": anything else {{förnamn}} should do or decide.',
     ].join("\n"),
     email:
-      'The follow-up email to the client, signed "Isak". Warm, personal, specific to what was said, not salesy. Short: thank them, the few things agreed, what each side does next, any questions still open. No prices for the business\'s work unless agreed in the call.',
+      'The follow-up email to the client, signed "{{förnamn}}". Warm, personal, specific to what was said, not salesy. Short: thank them, the few things agreed, what each side does next, any questions still open. No prices for the business\'s work unless agreed in the call.',
     handover: "overlamning-kunder.md",
     briefTools: [
       "mcp__claude_ai_Linear__list_*",
@@ -96,39 +96,39 @@ export const KINDS: Record<AreaKind, KindRules> = {
     aboutDefault: "kunder.md",
   },
   privat: {
-    role: "This is Isak's own call, not his business's: usually his job search. It is an interview, a call with a recruiter, or a talk with someone at a company he has applied to.",
+    role: "This is {{förnamn}}'s own call, not his business's: usually his job search. It is an interview, a call with a recruiter, or a talk with someone at a company he has applied to.",
     cards:
-      'For "fråga": good questions for Isak to ask them (the role, the team, what success looks like, how they decide, next steps), and questions that fill gaps about the role. For "svar": when they ask Isak something, the facts from his background to answer with, from "About Isak": real projects, numbers exactly as stated there. Never invent experience, numbers or opinions; if nothing there answers it, say "Inget underlag: svara ärligt". For "ta upp": something from his background that fits what they just said.',
+      'For "fråga": good questions for {{förnamn}} to ask them (the role, the team, what success looks like, how they decide, next steps), and questions that fill gaps about the role. For "svar": when they ask {{förnamn}} something, the facts from his background to answer with, from "About {{förnamn}}": real projects, numbers exactly as stated there. Never invent experience, numbers or opinions; if nothing there answers it, say "Inget underlag: svara ärligt". For "ta upp": something from his background that fits what they just said.',
     contactWord: "bolag",
     actions: ["notion", "förberedelse", "uppgifter", "annat"],
     actionHelp: [
       '- "notion": update the company\'s rows in the Notion database "Job Outreach Tracker": status, who he met, next step, follow-up date.',
       '- "förberedelse": prep for the next round: the questions they asked and how he answered, what to sharpen, what to research before next time.',
-      '- "uppgifter": what Isak promised and by when (send a reference, a case, his CV), and dates they gave (when they get back).',
-      '- "annat": anything else Isak should do or decide.',
+      '- "uppgifter": what {{förnamn}} promised and by when (send a reference, a case, his CV), and dates they gave (when they get back).',
+      '- "annat": anything else {{förnamn}} should do or decide.',
     ].join("\n"),
     email: null,
     handover: "overlamning-privat.md",
     briefTools: ["mcp__claude_ai_Notion__notion-search", "mcp__claude_ai_Notion__notion-fetch", "mcp__claude_ai_Notion__notion-query-data-sources"],
     briefSources:
       '- Notion: the database "Job Outreach Tracker", for this company\'s rows: the role, the job link, who he has contacted, status and notes.',
-    briefExtra: "## Att lyfta fram\n(two or three things from Isak's background that fit this role best, with the facts to say)",
+    briefExtra: "## Att lyfta fram\n(two or three things from {{förnamn}}'s background that fit this role best, with the facts to say)",
     prototypes: false,
     aboutDefault: null,
   },
   jobb: {
-    role: "Isak works at the company this area is about, as an employee. An internal meeting is with colleagues; an external one is with customers, partners or suppliers.",
+    role: "{{förnamn}} works at the company this area is about, as an employee. An internal meeting is with colleagues; an external one is with customers, partners or suppliers.",
     cards:
       'For "svar": answer from what is known about the company and the people in the call; when it isn\'t known, say so. Keep the company\'s internal matters out of anything meant for outsiders.',
     contactWord: "kontakt",
     actions: ["uppgifter", "mejl", "underlag", "annat"],
     actionHelp: [
-      '- "uppgifter": what Isak and others promised, and by when.',
+      '- "uppgifter": what {{förnamn}} and others promised, and by when.',
       '- "mejl": a follow-up email, mainly after an external meeting.',
       '- "underlag": material promised (a document, a deck, a link).',
-      '- "annat": anything else Isak should do or decide.',
+      '- "annat": anything else {{förnamn}} should do or decide.',
     ].join("\n"),
-    email: 'A follow-up email, mainly after an external meeting, signed "Isak". Plain and specific to what was said. After an internal meeting, propose one only if it was asked for.',
+    email: 'A follow-up email, mainly after an external meeting, signed "{{förnamn}}". Plain and specific to what was said. After an internal meeting, propose one only if it was asked for.',
     handover: "overlamning-jobb.md",
     briefTools: [],
     briefSources: "",
@@ -145,8 +145,8 @@ export function aboutText(area: Area): string {
   return d ? readFileSync(repoFile(d), "utf8").trim() : "Inget om området än.";
 }
 
-/** Isak's own profile, which may come along into a Jobb area: Privat's om.md. */
-export function aboutIsak(areas: Area[]): string | null {
+/** The user's own profile, which may come along into a Jobb area: Privat's om.md. */
+export function aboutUser(areas: Area[]): string | null {
   const privat = areas.find((a) => a.kind === "privat");
   return privat && existsSync(privat.about) ? readFileSync(privat.about, "utf8").trim() : null;
 }
@@ -154,10 +154,10 @@ export function aboutIsak(areas: Area[]): string | null {
 /** Everything the area's prompts need to know about where they are. */
 export function areaBackground(area: Area, areas: Area[]): string {
   const about = aboutText(area);
-  if (area.kind === "privat") return `## About Isak\n\n${about}`;
+  if (area.kind === "privat") return `## About {{förnamn}}\n\n${about}`;
   if (area.kind === "jobb") {
-    const me = aboutIsak(areas);
-    return `## About the company and Isak's role\n\n${about}${me ? `\n\n## About Isak\n\n${me}` : ""}`;
+    const me = aboutUser(areas);
+    return `## About the company and {{förnamn}}'s role\n\n${about}${me ? `\n\n## About {{förnamn}}\n\n${me}` : ""}`;
   }
   return about;
 }

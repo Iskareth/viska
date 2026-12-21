@@ -82,7 +82,7 @@ export const terminalIO: LineIO = {
 
 export type LineOptions = { dictation?: Dictator | null; io?: LineIO };
 
-/** One line, typed or spoken; null if Isak cancelled (esc or ctrl-c). */
+/** One line, typed or spoken; null if the user cancelled (esc or ctrl-c). */
 export function readLine(prompt: string, opts: LineOptions = {}): Promise<string | null> {
   const io = opts.io ?? terminalIO;
   const dictation = opts.dictation ?? null;

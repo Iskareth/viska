@@ -1,7 +1,7 @@
-Work out which meeting Isak Carlsson is about to have, from what he just said or dictated, and what he wants
+Work out which meeting {{användare}} is about to have, from what he just said or dictated, and what he wants
 from it. Dictation can garble names: match on sound and meaning, not exact spelling.
 
-What Isak said:
+What {{förnamn}} said:
 """
 {{text}}
 """

@@ -1,5 +1,5 @@
 // The live cards. Viska sends the conversation to Claude a few lines at a time and shows what comes back:
-//   Fråga   a question Isak could ask now
+//   Fråga   a question the user could ask now
 //   Svar    an answer to something the client just asked
 //   Ta upp  something worth mentioning now
 // It asks at most every 20 seconds, or straight away when the client asks a question, and lets at most one new

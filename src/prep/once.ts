@@ -1,7 +1,8 @@
-// One `claude -p` run on Isak's subscription: the prompt on stdin, the answer as JSON on stdout. For the work
+// One `claude -p` run on the user's subscription: the prompt on stdin, the answer as JSON on stdout. For the work
 // before a meeting (summaries, the brief), where a turn takes a minute and nobody waits on it mid-call.
 
 import { spawn } from "node:child_process";
+import { personalise } from "../user.js";
 
 export type Once = { result: string; denied: string[] };
 
@@ -58,6 +59,6 @@ export function claudeOnce(
         return reject(new Error(msg.result || msg.subtype || "fel från claude"));
       resolve({ result: msg.result.trim(), denied: deniedTools(msg.permission_denials) });
     });
-    child.stdin.end(input);
+    child.stdin.end(personalise(input));
   });
 }

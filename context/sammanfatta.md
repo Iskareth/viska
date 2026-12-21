@@ -1,6 +1,6 @@
-Summarise this meeting for Isak Carlsson. {{roll}}
+Summarise this meeting for {{användare}}. {{roll}}
 
-In Viska's transcripts "Du" is Isak and "Kund" is everyone else on the call. An imported transcript may have no
+In Viska's transcripts "Du" is {{förnamn}} and "Kund" is everyone else on the call. An imported transcript may have no
 speaker labels: tell who is who from what they say.
 
 Write in Swedish, as short markdown bullets under these headings. Leave out a heading with nothing under it.

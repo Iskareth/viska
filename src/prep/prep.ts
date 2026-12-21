@@ -1,4 +1,4 @@
-// Before a meeting (viska förbered, or after the start screen), with Opus on Isak's subscription:
+// Before a meeting (viska förbered, or after the start screen), with Opus on the user's subscription:
 //   1. every earlier meeting with the contact that has no summary gets one (sammanfattning.md in its folder),
 //      from the transcript alone, with no tools at all
 //   2. a brief for today (~/Viska/<område>/kontakter/<namn>/inför-<datum tid>.md) from the area's background, the
@@ -21,7 +21,7 @@ export const prepModel = () => process.env.VISKA_PREP_MODEL ?? "opus";
 export const READ_ONLY_TOOLS = KINDS.kunder.briefTools;
 
 /**
- * Refused even if Isak's own settings allow them. dontAsk already refuses everything not allowed above; this is
+ * Refused even if the user's own settings allow them. dontAsk already refuses everything not allowed above; this is
  * the second lock, for tools that write, send or run things (Composio's execute tool can do all three).
  */
 export const NEVER_TOOLS = [
@@ -74,7 +74,7 @@ export type BriefInput = {
   client: Client;
   meetings: PastMeeting[];
   focus?: string | null;
-  /** Isak's agenda for the meeting, as agendaPrompt() writes it. */
+  /** The user's agenda for the meeting, as agendaPrompt() writes it. */
   agenda?: string | null;
 };
 

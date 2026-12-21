@@ -52,7 +52,14 @@ src/
 context/       the prompts and rules each step runs with
 ```
 
-## Getting started (macOS 14.2 or later)
+## Use it yourself
+
+Viska is free to use under the MIT licence. You need:
+
+- a Mac with macOS 14.2 or later, Node 22 and Homebrew
+- Xcode's command line tools, since audiotee is built from source with Swift
+- a Claude subscription with Claude Code signed in, for the cards, briefs and follow-ups
+- calls in Swedish: KB-Whisper is trained for Swedish, and the interface is in Swedish too
 
 ```bash
 git clone https://github.com/Iskareth/viska.git && cd viska
@@ -61,12 +68,19 @@ viska kolla                                # what's in place and what's missing
 viska installera --large                   # ffmpeg, whisper.cpp, audiotee and both KB-Whisper models
 viska mikrofoner                           # pick a microphone with: viska mikrofon <number>
 claude                                     # sign in to Claude Code once, for the cards
+viska inställningar namn "Anna Andersson"  # who you are, as the prompts and emails use it
 viska nyckel                               # a Composio key for the calendars (optional)
 viska kalender                             # which calendar belongs to which area
 viska                                      # describe the meeting, then it records
 ```
 
 The first time, macOS asks whether the terminal may use the microphone and record system audio: allow both. Headphones give the cleanest transcript.
+
+**Your name.** Every prompt and follow-up email is written for whoever runs Viska. If you don't set a name, it uses your Mac account's full name.
+
+**Your areas.** You start with two: Kunder, for meetings with clients and leads, and Privat, for your own calls (it's tuned for job interviews and recruiters). Add an area per employer, rename them or turn the cards off for one in `~/.viska/config.json` (`viska inställningar öppna`). Put a short `om.md` in each area's folder saying what the cards should know: what your business offers, or your own background.
+
+**Optional connections.** Calendars come from Google Calendar through Composio. If your Claude Code is connected to Linear or Notion, the brief and the prep chat can read them, but never write to them. Viska works without all of these.
 
 | Command | What it does |
 | --- | --- |
@@ -82,6 +96,6 @@ The first time, macOS asks whether the terminal may use the microphone and recor
 
 Settings live in `~/.viska/config.json`. Prototypes need an app repo with a small prototype kit in `src/web/proto/`; point `appRepo` at it.
 
-## Status
+## Licence
 
-A personal tool, built for my own calls in December 2026. There's no licence yet, so the code is here to read, not to reuse.
+MIT: use it, change it and share it. I built it for my own calls in December 2026, so ideas and issues are welcome.

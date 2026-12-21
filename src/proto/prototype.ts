@@ -1,4 +1,4 @@
-// A prototype during a call: Isak presses p, says in a few words what to show (or nothing: what you're talking
+// A prototype during a call: the user presses p, says in a few words what to show (or nothing: what you're talking
 // about now), and Viska builds it in the app it demos while the call goes on:
 //   1. a git worktree of the app repo from the latest main, on its own branch proto/<kund>/<namn>, in
 //      ~/Viska/kunder/prototyper/ (never pushed, thrown away or kept afterwards)
@@ -164,7 +164,7 @@ export class Prototype {
       this.step("bygger", this.input.idea || "det ni pratar om");
       const p = protoPermissions(this.dir);
       const prompt = fill("prototyp.md", {
-        idé: this.input.idea || "det kunden och Isak pratar om just nu (se samtalet nedan)",
+        idé: this.input.idea || "det kunden och {{förnamn}} pratar om just nu (se samtalet nedan)",
         namn: this.slug,
         kund: this.input.clientText,
         samtal: this.input.conversation || "(inget sagt än)",

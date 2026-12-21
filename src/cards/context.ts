@@ -1,19 +1,20 @@
 // What the cards know, and nothing else, so nothing from another contact or another area comes up in a call:
-//   the area                         what the business does, or Isak himself, or the employer (areas.ts)
+//   the area                         what the business does, or the user himself, or the employer (areas.ts)
 //   the contact in this call         one file from the area's kontakter/, chosen when the meeting starts
-//   what Isak wants from the call    his own words at the start (the focus)
+//   what the user wants from the call    his own words at the start (the focus)
 //   before this meeting              the latest brief from viska förbered, if no meeting has come since
 //   earlier meetings with them       their summaries, or their transcripts within a budget (history.ts)
-// Contact files and meetings live on Isak's Mac, never in the repo.
+// Contact files and meetings live on the user's Mac, never in the repo.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Area, areaBackground, KINDS } from "../areas.js";
 import { repoFile } from "../repo.js";
+import { personalise, user } from "../user.js";
 
 export { repoFile };
 
-/** A contact: a client, a company Isak applied to, a colleague or a team. Known by its domains and addresses. */
+/** A contact: a client, a company the user applied to, a colleague or a team. Known by its domains and addresses. */
 export type Client = { slug: string; name: string; path: string; domains: string[]; emails: string[] };
 
 /** "Domäner: a.se, b.se" and "E-post: x@y.se" lines in a contact file. */
@@ -57,7 +58,7 @@ export function pickClient(clients: Client[], wanted: string): Client | null {
 
 /** A template from context/ with {{name}} filled in. A function as replacement, so a $ in the text stays. */
 export function fill(name: string, values: Record<string, string>): string {
-  return Object.entries(values).reduce((t, [k, v]) => t.replaceAll(`{{${k}}}`, () => v), readFileSync(repoFile(name), "utf8"));
+  return personalise(Object.entries(values).reduce((t, [k, v]) => t.replaceAll(`{{${k}}}`, () => v), readFileSync(repoFile(name), "utf8")));
 }
 
 export type CardContext = {
@@ -66,11 +67,11 @@ export type CardContext = {
   client: Client | null;
   /** "intern" or "extern", when known. */
   meetingKind: string | null;
-  /** What Isak said he wants from the call. */
+  /** What the user said he wants from the call. */
   focus: string | null;
   /** The brief from viska förbered, when it still applies. */
   brief: string | null;
-  /** Isak's agenda for this meeting, as agendaPrompt() writes it. */
+  /** The user's agenda for this meeting, as agendaPrompt() writes it. */
   agenda?: string | null;
   /** Earlier meetings with this contact, as text (history.ts). */
   history: string | null;
@@ -100,7 +101,7 @@ export function writePrompt(meetingDir: string, ctx: CardContext): string {
 /** The first message of a meeting. */
 export const intro = (client: Client | null, date: Date, focus?: string | null) =>
   `Mötet börjar nu, ${date.toLocaleDateString("sv-SE")}. ${client ? `Med: ${client.name}.` : "Ingen kontakt vald."} ` +
-  `${focus ? `Isak vill: ${focus} ` : ""}Inga kort än: svara {"cards":[]}.`;
+  `${focus ? `${user().förnamn} vill: ${focus} ` : ""}Inga kort än: svara {"cards":[]}.`;
 
 export type Found = { area: Area; client: Client };
 

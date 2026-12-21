@@ -1,4 +1,4 @@
-// The prep chat, right before a meeting. Viska has written the brief (when there is a contact); now Isak asks or
+// The prep chat, right before a meeting. Viska has written the brief (when there is a contact); now the user asks or
 // adds things in his own words, typed or spoken (tab), and Claude answers from the same material as the brief,
 // with the same read-only tools and nothing more. An empty ↵ starts the recording, esc quits. What was said goes
 // to the live cards along with the brief, and into the meeting's folder (förberedelse.md).
@@ -22,8 +22,9 @@ import { type LineIO, readLine, terminalIO } from "../start/input.js";
 import { renderMarkdown } from "../ui/markdown.js";
 import { COLORS, dim, paint, soft } from "../ui/term.js";
 import { readOnlyTools } from "./prep.js";
+import { user } from "../user.js";
 
-export type Turn = { who: "Isak" | "Claude"; text: string };
+export type Turn = { who: "Du" | "Claude"; text: string };
 
 export type ChatContext = {
   area: Area;
@@ -33,7 +34,7 @@ export type ChatContext = {
   meetings: PastMeeting[];
   /** Today's brief, when one was written. */
   brief: string | null;
-  /** Isak's agenda, as agendaPrompt() writes it. */
+  /** The user's agenda, as agendaPrompt() writes it. */
   agenda?: string | null;
   focus: string | null;
   meetingKind: "intern" | "extern" | null;
@@ -76,7 +77,7 @@ export function chatSession(bin: string, c: ChatContext, log: string, now = new 
 /** The conversation as markdown, for the cards and the meeting's folder. */
 export function chatText(turns: Turn[]): string {
   if (!turns.length) return "";
-  return `## Samtal före mötet\n\n${turns.map((t) => `**${t.who}:** ${t.text.trim()}`).join("\n\n")}`;
+  return `## Samtal före mötet\n\n${turns.map((t) => `**${t.who === "Du" ? user().förnamn : t.who}:** ${t.text.trim()}`).join("\n\n")}`;
 }
 
 /** What the cards get as "inför": the brief and the chat, whichever there is. */
@@ -105,7 +106,7 @@ export async function prepChat(opts: ChatOptions): Promise<Turn[] | null> {
       const text = await readLine(`  ${paint("›", COLORS.ok)} `, { dictation: opts.dictation ?? null, io });
       if (text === null) return null;
       if (!text) return turns;
-      turns.push({ who: "Isak", text });
+      turns.push({ who: "Du", text });
       const t0 = Date.now();
       const tick = () => io.write(`\r\x1b[K  ${dim(`Claude läser… ${Math.round((Date.now() - t0) / 1000)} s`)}`);
       tick();

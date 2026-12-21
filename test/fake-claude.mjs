@@ -161,7 +161,7 @@ if (value("--input-format") !== "stream-json") {
         focus: said.match(/ om (.+)$/)?.[1] ?? null,
         prepare: !/direkt|ingen tid/.test(low),
       });
-    } else fail("unknown prompt");
+    } else fail("unknown prompt: " + JSON.stringify(input.slice(0, 80)));
     const error = process.env.FAKE_CLAUDE_ERROR;
     setTimeout(() => {
       process.stdout.write(

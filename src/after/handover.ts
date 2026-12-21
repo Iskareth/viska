@@ -1,17 +1,18 @@
-// After the plan (plan.ts): Isak ticks what he wants in a checklist, Viska writes överlämning.md and opens
+// After the plan (plan.ts): the user ticks what he wants in a checklist, Viska writes överlämning.md and opens
 // Claude Code (Opus) in the same terminal, interactively, with the meeting folder as its working directory and
 // Viska's rules for the follow-up in that area appended to its system prompt (context/overlamning-<kind>.md). Claude asks before
-// anything is sent or changed; Isak answers. This is the one place Viska hands over to a Claude that acts, and
+// anything is sent or changed; the user answers. This is the one place Viska hands over to a Claude that acts, and
 // it only does so with him there.
 
 import { spawn } from "node:child_process";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type AreaKind, KINDS } from "../areas.js";
 import { repoFile } from "../repo.js";
 import type { PrototypeRecord } from "../meeting/session.js";
 import { ACTION_LABEL, type Action, type Plan } from "./plan.js";
 import { bold, COLORS, dim, paint, width, wrap } from "../ui/term.js";
+import { personalise } from "../user.js";
 
 /** The email's HTML as plain text, for reading it in the terminal. */
 export function htmlText(html: string): string {
@@ -104,7 +105,7 @@ export type HandoverInfo = {
 /** överlämning.md: what Claude Code reads first. */
 export function writeHandover(h: HandoverInfo, plan: Plan, ticked: boolean[]): string {
   const files = [
-    ["transkript.md", "hela samtalet (renskrivet med KB-Whisper large om det fanns). Du = Isak, Kund = kundens sida"],
+    ["transkript.md", "hela samtalet (renskrivet med KB-Whisper large om det fanns). Du = {{förnamn}}, Kund = kundens sida"],
     ["sammanfattning.md", "sammanfattningen"],
     ["efter/mejl.html", "förslaget till mejl. Inget utkast finns än"],
     ["efter/insikter.md", "det som är nytt om kunden"],
@@ -127,7 +128,7 @@ export function writeHandover(h: HandoverInfo, plan: Plan, ticked: boolean[]): s
     "",
     ...files.map(([f, what]) => `- \`${f}\`: ${what}`),
     "",
-    "## Isak bockade i: gör de här, i den här ordningen",
+    "## {{förnamn}} bockade i: gör de här, i den här ordningen",
     "",
     ...(chosen.length ? chosen.map((a, i) => step(a, i + 1)) : ["Inget."]),
     "",
@@ -146,18 +147,21 @@ export function writeHandover(h: HandoverInfo, plan: Plan, ticked: boolean[]): s
       : []),
   ].join("\n");
   const path = join(h.dir, "överlämning.md");
-  writeFileSync(path, md);
+  writeFileSync(path, personalise(md));
   return path;
 }
 
 /** The arguments for Claude Code: the prompt first (--add-dir takes several values), Opus, the area's rules. */
 export function handoverArgs(h: HandoverInfo, model: string): string[] {
+  // The area's rules, with the name filled in, next to the meeting's other files.
+  const rules = KINDS[h.kind].handover;
+  if (existsSync(h.dir)) writeFileSync(join(h.dir, rules), personalise(readFileSync(repoFile(rules), "utf8")));
   return [
     "Mötet är slut. Läs överlämning.md och gör det jag bockade i, ett i taget. Visa mig och fråga innan du skickar, skapar eller ändrar något utanför mötesmappen.",
     "--model",
     model,
     "--append-system-prompt-file",
-    repoFile(KINDS[h.kind].handover),
+    join(h.dir, rules),
     "--add-dir",
     h.areaDir,
     "--name",
@@ -165,7 +169,7 @@ export function handoverArgs(h: HandoverInfo, model: string): string[] {
   ];
 }
 
-/** Opens Claude Code in this terminal and waits until Isak leaves it. */
+/** Opens Claude Code in this terminal and waits until the user leaves it. */
 export function launchClaude(bin: string, h: HandoverInfo, model: string): Promise<number> {
   return new Promise((resolve) => {
     const child = spawn(bin, handoverArgs(h, model), { cwd: h.dir, stdio: "inherit" });

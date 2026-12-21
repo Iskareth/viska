@@ -34,7 +34,7 @@ export type LiveState = {
   cards: { shown: Card[]; why: boolean } | null;
   /** A prototype being built or ready, shown above the cards. */
   proto?: { state: string; text: string; url: string | null; seconds: number } | null;
-  /** While Isak types what to prototype (after p): the text so far. */
+  /** While the user types what to prototype (after p): the text so far. */
   input?: string | null;
   /** Whether p (prototype) is offered: only in areas that build prototypes. */
   protoKey?: boolean;

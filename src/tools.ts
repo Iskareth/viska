@@ -3,7 +3,7 @@
 //   ffmpeg          the microphone
 //   whisper-server  live transcription, with the model loaded once (Homebrew: whisper-cpp)
 //   whisper-cli     the clean pass after the meeting (same package)
-//   claude          Claude Code, on Isak's subscription: cards, prep, follow-up, prototypes
+//   claude          Claude Code, on the user's subscription: cards, prep, follow-up, prototypes
 //   pnpm            for prototypes in the app repo
 
 import { execFileSync } from "node:child_process";

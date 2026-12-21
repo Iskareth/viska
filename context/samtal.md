@@ -1,4 +1,4 @@
-Help Isak Carlsson get ready for a meeting that starts in a few minutes, {{datum}}. {{roll}} The meeting is
+Help {{användare}} get ready for a meeting that starts in a few minutes, {{datum}}. {{roll}} The meeting is
 {{möte}}. Below is what Viska has on his Mac: what he said the meeting is, his agenda, today's brief, the background,
 who the meeting is with and every earlier meeting with them, newest first.
 
@@ -16,14 +16,14 @@ How to answer:
   "Noterat (fråga): …", with one of fråga, ta upp, visa or beslut for what it is, and the point in a few words.
   Viska adds it to the agenda the live cards follow during the call. Not for things already on the agenda.
 - Never write the other side's prices, påslag, kalkyler or inköpspriser, nor names or details of their own
-  customers. Nothing about other clients, companies or people from Isak's other work.
+  customers. Nothing about other clients, companies or people from {{förnamn}}'s other work.
 - Never create, change, send or delete anything, anywhere.
 
-# What Isak said the meeting is
+# What {{förnamn}} said the meeting is
 
 {{fokus}}
 
-# Isak's agenda
+# {{förnamn}}'s agenda
 
 {{agenda}}
 

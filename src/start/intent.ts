@@ -1,4 +1,4 @@
-// The dictated start: Isak says what the meeting is ("Mötet med Exempel El nu om bilavgiften, se till att jag har
+// The dictated start: the user says what the meeting is ("Mötet med Exempel El nu om bilavgiften, se till att jag har
 // koll på vad vi lovade") and one Claude run with no tools turns it into an area, a contact, internal or external,
 // a calendar event and a focus. It is told only the names: areas, contact names and today's events, never what
 // any file says.

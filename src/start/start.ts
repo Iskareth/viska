@@ -1,6 +1,6 @@
 // The start screen: today's meetings from the linked calendars (the current or next one marked), then one line
-// to type or say (tab) what the meeting is and what Isak wants from it. Claude (no tools) works out the area, the
-// contact, internal or external and the focus; Isak corrects with a key; then Viska preps (the brief, then a chat:
+// to type or say (tab) what the meeting is and what the user wants from it. Claude (no tools) works out the area, the
+// contact, internal or external and the focus; the user corrects with a key; then Viska preps (the brief, then a chat:
 // src/prep/chat.ts) and records.
 //
 //   I dag
@@ -16,7 +16,7 @@
 //   o område · k kontakt · i intern/extern · q avsluta
 //
 // Förbered is the brief (with a contact), then the prep chat; an empty ↵ there records. It needs something to work
-// from: a contact, or what Isak said. ↵ without saying anything: the marked meeting, or straight to the keys in
+// from: a contact, or what the user said. ↵ without saying anything: the marked meeting, or straight to the keys in
 // the first area, no contact (so ↵ ↵ records at once). --kund and --område skip the screen; viska spela-in skips it and the prep.
 
 import type { Area } from "../areas.js";
@@ -78,7 +78,7 @@ const fromEvent = (m: Classified, areas: Area[]): Draft => ({
   suggestion: m.client ? null : m.suggestion,
 });
 
-/** A start from what Claude made of Isak's words. */
+/** A start from what Claude made of the user's words. */
 export function fromIntent(i: Intent, areas: Area[], today: Classified[]): Draft {
   const area = areas.find((a) => a.id === i.area) as Area;
   const ev = i.event ? today.find((m) => m.event.id === i.event) : undefined;
@@ -151,7 +151,7 @@ export type StartOptions = {
   dictation?: Dictator | null;
 };
 
-/** Something to prep from: a contact, or what Isak said he wants. Needs Claude. */
+/** Something to prep from: a contact, or what the user said he wants. Needs Claude. */
 export const canPrepare = (s: Pick<Start, "client" | "focus">, claudeBin: string | null) => !!(claudeBin && (s.client || s.focus));
 
 /** Recording at once: the given area (or the first), no contact, no prep. */
@@ -203,7 +203,7 @@ export async function chooseStart(config: Config, opts: StartOptions): Promise<S
     return s;
   }
 
-  // Today's meetings, then what Isak says.
+  // Today's meetings, then what the user says.
   const { meetings, problems } = await todaysMeetings(config);
   const cols = process.stdout.columns || 80;
   const marked = current(meetings);

@@ -5,9 +5,9 @@
 //                        with the cards Viska showed at the end
 //   möte.json            length, marks, the area, the contact, internal or external, the focus, the cards
 //   kort-underlag.md     what the cards were told (written by the cards, when they're on)
-//   agenda.md            Isak's agenda with what was covered, when there was one
+//   agenda.md            the user's agenda with what was covered, when there was one
 //   logg.txt             what audiotee, ffmpeg, whisper.cpp and Claude Code had to say
-// The audio never leaves the machine. With the cards on, the text goes to Claude on Isak's subscription.
+// The audio never leaves the machine. With the cards on, the text goes to Claude on the user's subscription.
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -34,12 +34,12 @@ export type MeetingInfo = {
   clientSlug?: string;
   /** "intern" or "extern", when known. */
   meetingKind?: string;
-  /** What Isak said he wants from the call. */
+  /** What the user said he wants from the call. */
   focus?: string;
   /** The calendar event the meeting was, if any. */
   event?: string;
   cards?: Card[];
-  /** Isak's agenda, with what the call covered. */
+  /** The user's agenda, with what the call covered. */
   agenda?: Agenda;
   /** For a transcript brought in with viska importera: the file it came from. */
   imported?: string;
@@ -102,7 +102,7 @@ export class Meeting {
   cards: Card[] = [];
   /** Prototypes built during the meeting (src/proto). */
   prototypes: PrototypeRecord[] = [];
-  /** Isak's agenda; the cards tick it off as the call goes. */
+  /** The user's agenda; the cards tick it off as the call goes. */
   agenda: Agenda | null = null;
   private wav: Record<Speaker, WavWriter>;
   private seg: Record<Speaker, Segmenter>;

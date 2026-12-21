@@ -1,6 +1,6 @@
 # Viska: rules for working in this repo
 
-Viska is Isak's meeting assistant in the terminal. Read README.md first: it has what Viska does and how.
+Viska is a meeting assistant in the terminal, made by Isak Carlsson. Read README.md first: it has what Viska does and how.
 
 ## Commands
 
@@ -68,7 +68,7 @@ typing. `test/fake-whisper-server.mjs` stands in for whisper-server (`VISKA_WHIS
    `mark.ts`. The rest of the UI is crisp terminal text; its few accents are the named colours in `color.ts`.
 4. **No client data in the repo.** Recordings, transcripts, summaries and contact files live outside it
    (`~/Viska/<område>/möten/`, `~/Viska/<område>/kontakter/`). The audio never leaves the machine: whisper.cpp
-   runs on 127.0.0.1. The cards send the conversation's text to Claude on Isak's subscription, with only the
+   runs on 127.0.0.1. The cards send the conversation's text to Claude on the user's own subscription, with only the
    chosen contact's file: never another contact's details, prices, påslag or kalkyler. A meeting belongs to a
    contact only through its area's folder and its `möte.json`; `test/history.test.ts` checks that no other
    contact's meeting comes along. `context/kunder.md` is a template for the business's own offer, nothing about any client.
@@ -76,7 +76,7 @@ typing. `test/fake-whisper-server.mjs` stands in for whisper-server (`VISKA_WHIS
    goes on. `~/Viska/inkorg/` is the one folder other Claude sessions may write to (agendas); an agenda reaches
    only the meeting whose area and contact it names (`test/agenda.test.ts`).
    Areas never mix: nothing from one area reaches another's cards, brief or handover, except Privat's `om.md`
-   (Isak's profile) in a Jobb area; client work and an employer never meet. `test/history.test.ts` ("isolation")
+   (the user's profile) in a Jobb area; client work and an employer never meet. `test/history.test.ts` ("isolation")
    and `test/cards.test.ts` check it. The start line sends Claude contact names and slugs only. The prep chat
    gets what the brief gets, one area and one contact (`test/talk.test.ts` checks it).
 5. **Few dependencies.** Ask before adding one. Nothing at runtime for the splash.
@@ -89,16 +89,21 @@ typing. `test/fake-whisper-server.mjs` stands in for whisper-server (`VISKA_WHIS
    Refs: VIS-42
    Requested-by: Isak, 2026-12-16
    ```
-7. **Unattended Claude only reads.** Anything Viska runs without Isak watching has no tools at all (summaries,
+7. **Unattended Claude only reads.** Anything Viska runs without the user watching has no tools at all (summaries,
    the plan after a meeting) or runs in `dontAsk` with read tools allowed by name and every writing, sending or
    executing tool refused (the brief in `viska förbered`). Claude writes no files itself there: Viska saves its
-   answer. The prep chat runs in front of Isak but under the brief's rules all the same: read tools by name in
+   answer. The prep chat runs in front of the user but under the brief's rules all the same: read tools by name in
    `dontAsk`, everything that writes, sends or runs refused. Never `--dangerously-skip-permissions`, never `--bare`. Two exceptions, each fenced:
    - a prototype (`src/proto`) writes code unattended, but only in its own throwaway worktree, only under
      `src/web/proto/`, with two checks as its only commands, no network and no MCP servers; its branch is
      never pushed;
-   - the handover after a meeting acts, but interactively, in front of Isak, asking before anything is sent or
+   - the handover after a meeting acts, but interactively, in front of the user, asking before anything is sent or
      changed (`context/overlamning-<sort>.md`, one per kind of area).
 
    The calendar is read only: Viska calls Composio's `GOOGLECALENDAR_EVENTS_LIST` and lists connected accounts,
    nothing else.
+
+8. **Prompts name no one.** Whoever runs Viska is `{{användare}}` (full name) and `{{förnamn}}` in every prompt in
+   `context/` and `src/areas.ts`; `src/user.ts` fills them in from `name` in `~/.viska/config.json` (or VISKA_NAME,
+   or the Mac account's full name). `fill()`, `claudeOnce`, `ClaudeSession` and the handover all pass text through
+   `personalise()`. `test/settings.test.ts` checks that no file in `context/` names a person.
