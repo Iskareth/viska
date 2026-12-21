@@ -1,0 +1,28 @@
+{
+  "name": "viska",
+  "version": "0.10.0",
+  "description": "Mötesassistent i terminalen: lyssnar, viskar och följer upp.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "viska": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "wordmark": "python3 scripts/make-wordmark.py",
+    "preview": "tsx scripts/preview-frames.ts && python3 scripts/render-preview.py",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
